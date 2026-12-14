@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+QWidget { background:#1a1e23; color:#e5eaef; font:14px "DejaVu Sans"; }
+QFrame#panel, QFrame#bar {background:#23282f;border:1px solid #333a43;border-radius:9px}
+QLabel {background:transparent}
+QLabel#brand {font-size:20px;font-weight:700}
+QLabel#title {font-size:12px;font-weight:700;color:#97a9ba;letter-spacing:1px}
+QLabel#value {color:#67deca}
+QLabel#muted {color:#a9b5c0;font-size:12px}
+QPushButton,QComboBox,QLineEdit,QDoubleSpinBox {background:#303741;border:1px solid #424b56;padding:7px 10px;border-radius:6px}
+QPushButton:hover,QComboBox:hover {background:#404b56}
+QPushButton:checked {background:#184941;border-color:#48c9ae;color:#78eed9}
+QPushButton#capture {background:#5ad9c2;color:#122b28;font-weight:700;border-color:#5ad9c2}
+QPushButton#capture:hover {background:#83efda}
+QPushButton#record:checked {background:#572936;border-color:#ed7284;color:#ffacb8}
+QPushButton:disabled,QPushButton#capture:disabled {color:#87929e;background:#282f36;border-color:#38404a}
+QSlider {background:transparent;min-height:18px}
+QSlider::groove:horizontal {height:4px;background:#444e59;border-radius:2px}
+QSlider::sub-page:horizontal {background:#52cdb7;border-radius:2px}
+QSlider::handle:horizontal {width:14px;margin:-5px 0;background:#b2f3e5;border-radius:7px}
+QToolTip {color:white;background:#242e36}

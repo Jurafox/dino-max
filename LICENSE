@@ -1,0 +1,38 @@
+Dino Max 1.0.0 — Copyright © 2026 Marc Maetzener, for original contributions only.
+
+# Licensing and provenance
+
+Dino Max distributes two independently executable programs in source form.
+The licences below apply separately. No single licence is asserted for the entire collection.
+
+## USB driver
+
+The C files, headers and build script in `driver/` and `tests/exposure.c` are distributed under
+[GPL-2.0-only](licenses/GPL-2). The executable can also be used directly from a shell.
+The sources incorporate work from the ALi m560x Linux Driver project, SVN revision 525.
+
+- [m5603c-ov7640](https://svn.code.sf.net/p/m560x-driver/code/m560x/branches/m5603c-ov7640/) includes `ov7640.c`, `m5603c_regs.h` and `m5603c_v4l2.c`. Their headers specify version 2 only. Copyright (C) 2005 m5603x Linux Driver Project, 2006 Willem Duinker and 2008 Ilyes Gouta.
+- [m5603c-gspca](https://svn.code.sf.net/p/m560x-driver/code/m560x/branches/m5603c-gspca/) includes `m5603c_core.c`, `m5603c_bridge.c` and `m5603c_ov7648.c`. Copyright (C) 2007 Franck Bourdonnec. Their headers allow GPL version 2 or later. Version 2 applies to adaptations here.
+
+Modifications dated 2026-12-14 include the userspace libusb transport, SCCB access,
+VGA register sequence in `driver/init.h`, packet assembly, Bayer decoding and
+asynchronous RGB output. The register sequence adapts the original bridge and sensor
+writes to this device. It omits the historical firmware loading path.
+No firmware blobs, Windows drivers or third-party executables are included.
+The driver links to the separately installed libusb library.
+
+## Application and packaging
+
+The Python application, its tests, icon, stylesheet, packaging scripts, udev rule
+and documentation are distributed under [GPL-3.0-only](licenses/GPL-3).
+[PyQt6](https://www.riverbankcomputing.com/software/pyqt/intro) is used under GPLv3.
+Qt, OpenCV, NumPy and the other external dependencies are supplied separately
+by the operating system under their own licences.
+
+GPLv2-only and GPLv3 code cannot be combined into one linked program under
+these terms. The application does not import or link the driver. It launches a
+separate process and exchanges RGB24 frames and single-byte controls over pipes.
+Keep these components separate. Reassess licensing before embedding the driver,
+changing this boundary or redistributing binary packages. See the
+[GNU GPL FAQ on aggregation](https://www.gnu.org/licenses/gpl-faq.html#MereAggregation).
+The licence texts include the applicable warranty disclaimers.

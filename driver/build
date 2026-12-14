@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -e
+# pkg-config returns a list of compiler and linker flags.
+# shellcheck disable=SC2046
+TMPDIR="$PWD" gcc -pthread -Wall -Wextra -Werror -O2 dino.c $(pkg-config --cflags --libs libusb-1.0) -o dino
+./dino test
